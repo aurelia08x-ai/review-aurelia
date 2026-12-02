@@ -267,6 +267,88 @@
         .coquette-name-bow-right {
             display: none;
         }
+
+        /* กรอบสติกเกอร์และป้ายขอบคุณสไตล์คาวาอี้พาสเทลให้เข้าชุดกับกรอบโลโก้และปุ่ม */
+        .kawaii-sticker-frame {
+            position: relative;
+            background: linear-gradient(145deg, #FFFFFF 45%, #FFF5F8 100%);
+            border: 2px solid #FFB6C1;
+            box-shadow: 0 8px 20px rgba(244, 143, 177, 0.2), 0 0 0 3px rgba(255, 255, 255, 0.8);
+        }
+        .kawaii-sticker-frame::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: 999px;
+            border: 1px dashed #FFD1DC;
+            pointer-events: none;
+        }
+
+        .kawaii-thank-pill {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF8FA 100%);
+            border: 2px solid #FFC2D4;
+            box-shadow: 0 5px 14px rgba(244, 143, 177, 0.16), 0 0 0 2px rgba(255, 255, 255, 0.75);
+        }
+        .kawaii-thank-pill::after {
+            content: '';
+            position: absolute;
+            inset: 2.5px;
+            border-radius: 999px;
+            border: 1px dashed #FFE0E9;
+            pointer-events: none;
+        }
+
+        /* สไตล์ปุ่มธีมคาวาอี้พาสเทลให้เข้ากับกรอบโลโก้และแบนเนอร์ */
+        .kawaii-btn-circle {
+            position: relative;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F8 100%);
+            border: 2px solid #FFB6C1;
+            box-shadow: 0 4px 12px rgba(244, 143, 177, 0.18), 0 0 0 2px rgba(255, 255, 255, 0.75);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .kawaii-btn-circle::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border-radius: 999px;
+            border: 1px dashed #FFD6E0;
+            pointer-events: none;
+        }
+        .kawaii-btn-circle:hover {
+            box-shadow: 0 6px 16px rgba(244, 143, 177, 0.26), 0 0 0 2px rgba(255, 255, 255, 0.9);
+        }
+
+        .kawaii-btn-square {
+            position: relative;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F8 100%);
+            border: 2px solid #FFB6C1;
+            box-shadow: 0 4px 12px rgba(244, 143, 177, 0.18), 0 0 0 2px rgba(255, 255, 255, 0.75);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .kawaii-btn-square::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border-radius: 9px;
+            border: 1px dashed #FFD6E0;
+            pointer-events: none;
+        }
+
+        .kawaii-btn-primary {
+            position: relative;
+            background: linear-gradient(135deg, #FF9EBB 0%, #E56B92 100%);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 4px 14px rgba(229, 107, 146, 0.3), 0 0 0 1.5px #FFB6C1;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .kawaii-btn-primary:hover {
+            filter: brightness(1.03);
+            box-shadow: 0 6px 18px rgba(229, 107, 146, 0.38), 0 0 0 1.5px #F48FB1;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -280,32 +362,34 @@
     <div id="toast-container" class="fixed top-20 left-3 right-3 sm:left-auto sm:right-4 z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
     <!-- =====================================================================
-         1. TOP HEADER BAR (คงตำแหน่งตามภาพแบบร่าง: ซ้าย-ปุ่มสลับโหมด, กลาง-ชื่อร้าน, ขวา-เพลง & เมนู)
+         1. TOP HEADER BAR (คงตำแหน่งตามภาพแบบร่าง: ซ้าย-ปุ่มแอดมิน, กลาง-ชื่อร้าน, ขวา-ปุ่มเพลง)
          ===================================================================== -->
     <header class="sticky top-0 z-40 bg-[#FFD6E0] scalloped-bottom shadow-sm">
-        <div class="relative w-full max-w-2xl md:max-w-3xl lg:max-w-4xl mx-auto px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-end gap-2">
+        <div class="relative w-full max-w-2xl md:max-w-3xl lg:max-w-4xl mx-auto px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2">
             
+            <!-- ด้านซ้าย: ปุ่มเปิดแผงแอดมินหลังบ้าน (สี่เหลี่ยมจัตุรัสมุมมน ไอคอนเดิม) -->
+            <div class="flex items-center shrink-0 z-10">
+                <button onclick="toggleAdminMode()" 
+                    class="kawaii-btn-square w-10 h-10 rounded-xl flex items-center justify-center text-[#E56B92] hover:scale-105 active:scale-95"
+                    title="จัดการระบบหลังบ้าน (Admin)">
+                    <i class="fa-solid fa-sliders text-sm"></i>
+                </button>
+            </div>
+
             <!-- ตรงกลาง: ชื่อเว็บไซต์ Aurelia Store -->
-            <div class="absolute inset-x-28 sm:inset-x-32 flex items-center justify-center pointer-events-none">
+            <div class="absolute inset-x-16 sm:inset-x-24 flex items-center justify-center pointer-events-none">
                 <h1 id="header-store-name" class="font-logo text-xl sm:text-2xl md:text-3xl text-[#E56B92] drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] tracking-wide truncate text-center">
                     Aurelia Store
                 </h1>
             </div>
 
-            <!-- ด้านขวา: ปุ่มเปิด/ปิดเพลง และปุ่มเมนู/หลังบ้าน -->
+            <!-- ด้านขวา: ปุ่มเปิด/ปิดเพลง -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 z-10">
                 <!-- ปุ่มควบคุมเพลงพื้นหลัง (ปุ่มวงกลม) -->
                 <button onclick="toggleMusic()" id="music-toggle-btn" title="เปิด/ปิดเพลง"
-                    class="w-10 h-10 rounded-full flex items-center justify-center bg-[#FFEBF0] hover:bg-white text-[#D86C8C] text-sm border-2 border-[#F48FB1] shadow-sm transition-all hover:scale-105 active:scale-95">
+                    class="kawaii-btn-circle w-10 h-10 rounded-full flex items-center justify-center text-[#D86C8C] text-sm hover:scale-105 active:scale-95">
                     <i id="music-icon" class="fa-solid fa-music text-[#E56B92] animate-bounce"></i>
                     <span id="music-label" class="sr-only">กำลังเล่น ♪</span>
-                </button>
-
-                <!-- ปุ่มเปิดแผงแอดมินหลังบ้าน -->
-                <button onclick="toggleAdminMode()" 
-                    class="w-10 h-10 rounded-xl bg-white border-2 border-[#FFB6C1] flex items-center justify-center text-[#E56B92] shadow-sm hover:bg-[#FFF0F3] transition-colors active:scale-95"
-                    title="จัดการระบบหลังบ้าน (Admin)">
-                    <i class="fa-solid fa-sliders"></i>
                 </button>
             </div>
         </div>
@@ -373,7 +457,7 @@
         </section>
 
     <!-- กรอบแยกสำหรับปุ่มแชนเนลคาวาอี้กึ่งกลางระหว่างอิโมติคอนกับหัวข้อรีวิว -->
-    <div class="my-1.5 sm:my-2 bg-white/95 hover:bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 border-2 border-[#FFD6E0] shadow-sm transition-all active:scale-[0.99]">
+    <div class="my-1.5 sm:my-2 bg-gradient-to-b from-white to-[#FFF9FB] hover:to-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 border-2 border-[#FFC2D4] shadow-[0_6px_16px_rgba(244,143,177,0.14),0_0_0_2px_rgba(255,255,255,0.75)] transition-all hover:-translate-y-0.5 active:scale-[0.99]">
         <button type="button" onclick="openContactModal()" class="w-full flex items-center justify-between gap-2.5 sm:gap-3 group cursor-pointer">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <img id="channel-card-avatar"
@@ -395,9 +479,13 @@
                     </p>
                 </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0 pr-1">
-                <span class="text-[11px] text-[#B87A8C] hidden md:inline">Contact</span>
-                <i class="fa-solid fa-chevron-right text-[#F48FB1] text-xs sm:text-sm group-hover:translate-x-0.5 transition-transform"></i>
+            <div class="flex items-center gap-1.5 shrink-0 pr-0.5">
+                <span class="text-[11px] font-thai-cute font-semibold text-[#D86C8C] bg-[#FFF0F5] border border-[#FFD6E0] px-2.5 py-1 rounded-full hidden sm:inline-flex items-center gap-1 group-hover:bg-[#FFE4EC] transition-colors">
+                    Contact
+                </span>
+                <span class="w-7 h-7 rounded-full bg-[#FFF5F8] border border-[#FFD6E0] flex items-center justify-center text-[#E56B92] group-hover:bg-[#FFE4EC] transition-colors">
+                    <i class="fa-solid fa-chevron-right text-[11px] group-hover:translate-x-0.5 transition-transform"></i>
+                </span>
             </div>
         </button>
     </div>
@@ -440,9 +528,9 @@
             <!-- สติกเกอร์ตัวการ์ตูนและป้ายขอบคุณ -->
             <div class="pt-3 sm:pt-4 pb-1 flex flex-col items-center justify-center relative">
                 <div class="relative sticker-float">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 bg-white rounded-full border-4 border-[#FFD6E0] shadow-md flex items-center justify-center p-2 relative overflow-hidden">
-                        <img id="sticker-custom-img" src="" alt="Sticker" class="hidden w-full h-full object-cover rounded-full">
-                        <svg id="sticker-default-svg" viewBox="0 0 120 120" class="w-full h-full">
+                    <div class="kawaii-sticker-frame w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full flex items-center justify-center p-2.5 relative overflow-hidden">
+                        <img id="sticker-custom-img" src="" alt="Sticker" class="hidden w-full h-full object-cover rounded-full z-10">
+                        <svg id="sticker-default-svg" viewBox="0 0 120 120" class="w-full h-full z-10">
                             <ellipse cx="42" cy="30" rx="12" ry="26" transform="rotate(-12 42 30)" fill="#FFB6C1"/>
                             <ellipse cx="78" cy="30" rx="12" ry="26" transform="rotate(15 78 30)" fill="#FFB6C1"/>
                             <circle cx="60" cy="68" r="34" fill="#FFB6C1"/>
@@ -462,8 +550,10 @@
                         <span class="absolute -left-4 bottom-6 text-[#FFB6C1] text-xs font-bold">♪</span>
                     </div>
                 </div>
-                <div class="mt-2 bg-white/90 px-4 py-1 rounded-full border border-[#FFD6E0] shadow-xs">
-                    <span class="font-thai-cute text-[11px] sm:text-xs text-[#D86C8C]">Thank you for your support</span>
+                <div class="kawaii-thank-pill mt-2.5 px-4 sm:px-5 py-1.5 rounded-full">
+                    <span class="text-[10px] text-[#F48FB1]">✿</span>
+                    <span class="font-thai-cute text-[11px] sm:text-xs font-medium text-[#D86C8C]">Thank you for your support</span>
+                    <span class="text-[10px] text-[#F48FB1]">✿</span>
                 </div>
             </div>
 
@@ -478,25 +568,25 @@
             
             <!-- ปุ่มซ้ายล่าง -->
             <button onclick="openContactModal()" title="ช่องทางการติดต่อ"
-                class="w-11 h-11 rounded-full bg-white border-2 border-[#FFB6C1] text-[#E56B92] flex items-center justify-center shrink-0 hover:scale-105 transition-transform active:scale-95 shadow-xs">
+                class="kawaii-btn-circle w-11 h-11 rounded-full text-[#E56B92] flex items-center justify-center shrink-0 hover:scale-105 active:scale-95">
                 <i class="fa-solid fa-address-book text-base"></i>
             </button>
 
             <!-- ปุ่มตรงกลาง: กดเพื่อเปิดหน้าต่างเขียนรีวิว -->
             <button onclick="openReviewModal()" 
-                class="flex-1 min-w-0 h-11 bg-white hover:bg-[#FFF9FA] text-left px-3 sm:px-4 rounded-full border-2 border-[#FFB6C1] flex items-center justify-between gap-2 shadow-inner transition-colors active:scale-[0.99] group">
+                class="flex-1 min-w-0 h-11 bg-gradient-to-b from-white to-[#FFF8FA] hover:to-white text-left px-3 sm:px-4 rounded-full border-2 border-[#FFB6C1] flex items-center justify-between gap-2 shadow-[0_3px_10px_rgba(244,143,177,0.15),inset_0_1px_2px_rgba(255,255,255,0.9)] transition-all hover:border-[#F48FB1] active:scale-[0.99] group">
                 <span class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-[#B87A8C] group-hover:text-[#E56B92] min-w-0">
                     <span class="text-sm sm:text-base shrink-0">🍓</span>
                     <span class="font-thai-cute truncate">แตะที่นี่เพื่อเขียนรีวิวให้ร้านค้า...</span>
                 </span>
-                <span class="text-[11px] bg-[#FFE4EC] text-[#D86C8C] px-2.5 py-1 rounded-full font-thai-cute font-semibold shrink-0">
+                <span class="text-[11px] bg-gradient-to-r from-[#FFE4EC] to-[#FFD6E0] text-[#D86C8C] border border-[#FFC2D4] px-2.5 py-1 rounded-full font-thai-cute font-semibold shrink-0 shadow-2xs group-hover:from-[#FFD6E0] group-hover:to-[#FFC2D4] transition-colors">
                     + เขียนรีวิว
                 </span>
             </button>
 
             <!-- ปุ่มขวาล่าง -->
             <button onclick="openReviewModal()" title="ส่งรีวิว"
-                class="w-11 h-11 rounded-full bg-[#F48FB1] hover:bg-[#E56B92] text-white flex items-center justify-center shrink-0 shadow-sm hover:scale-105 transition-transform active:scale-95">
+                class="kawaii-btn-primary w-11 h-11 rounded-full text-white flex items-center justify-center shrink-0 hover:scale-105 active:scale-95">
                 <i class="fa-solid fa-paper-plane text-sm"></i>
             </button>
         </div>
@@ -901,14 +991,14 @@
                 icon.className = "fa-solid fa-music text-[#E56B92] animate-bounce";
                 label.textContent = "กำลังเล่น ♪";
                 btn.title = "กดเพื่อปิดเสียงเพลง";
-                btn.classList.add("bg-[#FFEBF0]", "border-[#F48FB1]");
-                btn.classList.remove("bg-white/95", "border-[#FFB6C1]");
+                btn.classList.add("from-[#FFF5F8]", "to-[#FFE4EC]", "border-[#F48FB1]");
+                btn.classList.remove("from-white", "to-[#FFF2F6]", "border-[#FFB6C1]");
             } else {
                 icon.className = "fa-solid fa-volume-xmark text-[#F48FB1]";
                 label.textContent = "เปิดเพลง ♪";
                 btn.title = "กดเพื่อเปิดเสียงเพลง";
-                btn.classList.remove("bg-[#FFEBF0]", "border-[#F48FB1]");
-                btn.classList.add("bg-white/95", "border-[#FFB6C1]");
+                btn.classList.remove("from-[#FFF5F8]", "to-[#FFE4EC]", "border-[#F48FB1]");
+                btn.classList.add("from-white", "to-[#FFF2F6]", "border-[#FFB6C1]");
             }
         }
 
