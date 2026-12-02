@@ -6,8 +6,8 @@
     <title>Aurelia Store - Official Review & Community</title>
     <!-- โหลด Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- โหลด Tone.js สำหรับสร้างเสียงดนตรีคาวาอี้คลอเบาๆ โดยไม่ต้องพึ่งไฟล์เสียงภายนอก -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- โหลด YouTube IFrame Player API สำหรับเล่นเพลงพื้นหลัง -->
+    <script src="https://www.youtube.com/iframe_api"></script>
     <!-- โหลด Font Awesome สำหรับไอคอน -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- โหลดฟอนต์ภาษาไทยลายมือน่ารัก (Mali) และฟอนต์อ่านง่าย (Prompt) และฟอนต์อังกฤษสไตล์ตัวเขียน (Pacifico) -->
@@ -271,6 +271,11 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+    <!-- ตัวเล่นเพลง YouTube แบบซ่อนสำหรับเปิดคลอพื้นหลัง -->
+    <div id="youtube-bg-player-wrapper" class="fixed -left-[9999px] -top-[9999px] w-px h-px overflow-hidden pointer-events-none opacity-0" aria-hidden="true">
+        <div id="youtube-bg-player"></div>
+    </div>
+
     <!-- แจ้งเตือนแบบ Toast (แทน alert) -->
     <div id="toast-container" class="fixed top-20 left-3 right-3 sm:left-auto sm:right-4 z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
@@ -278,17 +283,8 @@
          1. TOP HEADER BAR (คงตำแหน่งตามภาพแบบร่าง: ซ้าย-ปุ่มสลับโหมด, กลาง-ชื่อร้าน, ขวา-เพลง & เมนู)
          ===================================================================== -->
     <header class="sticky top-0 z-40 bg-[#FFD6E0] scalloped-bottom shadow-sm">
-        <div class="relative w-full max-w-2xl md:max-w-3xl lg:max-w-4xl mx-auto px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <div class="relative w-full max-w-2xl md:max-w-3xl lg:max-w-4xl mx-auto px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-end gap-2">
             
-            <!-- ด้านซ้าย: ปุ่มโลโก้ / สลับโหมดหน้าร้าน-หลังบ้าน -->
-            <div class="flex items-center gap-2 shrink-0 z-10">
-                <button onclick="toggleAdminMode()" id="mode-switch-btn" title="สลับโหมดแอดมิน (Demo)" 
-                    class="w-10 h-10 rounded-full bg-white border-2 border-[#FFB6C1] flex items-center justify-center text-[#F48FB1] shadow-sm hover:scale-105 transition-transform active:scale-95 overflow-hidden">
-                    <img id="admin-icon-img" src="" alt="Admin Icon" class="hidden w-full h-full object-cover">
-                    <i id="admin-icon-fallback" class="fa-solid fa-crown text-sm"></i>
-                </button>
-            </div>
-
             <!-- ตรงกลาง: ชื่อเว็บไซต์ Aurelia Store -->
             <div class="absolute inset-x-28 sm:inset-x-32 flex items-center justify-center pointer-events-none">
                 <h1 id="header-store-name" class="font-logo text-xl sm:text-2xl md:text-3xl text-[#E56B92] drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] tracking-wide truncate text-center">
@@ -300,9 +296,9 @@
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 z-10">
                 <!-- ปุ่มควบคุมเพลงพื้นหลัง (ปุ่มวงกลม) -->
                 <button onclick="toggleMusic()" id="music-toggle-btn" title="เปิด/ปิดเพลง"
-                    class="w-10 h-10 rounded-full flex items-center justify-center bg-white/95 hover:bg-white text-[#D86C8C] text-sm border-2 border-[#FFB6C1] shadow-sm transition-all hover:scale-105 active:scale-95">
-                    <i id="music-icon" class="fa-solid fa-volume-xmark text-[#F48FB1]"></i>
-                    <span id="music-label" class="sr-only">เปิดเพลง ♪</span>
+                    class="w-10 h-10 rounded-full flex items-center justify-center bg-[#FFEBF0] hover:bg-white text-[#D86C8C] text-sm border-2 border-[#F48FB1] shadow-sm transition-all hover:scale-105 active:scale-95">
+                    <i id="music-icon" class="fa-solid fa-music text-[#E56B92] animate-bounce"></i>
+                    <span id="music-label" class="sr-only">กำลังเล่น ♪</span>
                 </button>
 
                 <!-- ปุ่มเปิดแผงแอดมินหลังบ้าน -->
@@ -886,52 +882,143 @@
 
         let uploadedReviewImageBase64 = null;
 
-        // --- 2. ระบบเสียงดนตรีคาวาอี้ด้วย Tone.js (เปิด/ปิดได้) ---
-        let isMusicPlaying = false;
-        let musicLoop = null;
-        let synth = null;
+        // --- 2. ระบบเสียงดนตรีพื้นหลังจาก YouTube (เล่นอัตโนมัติ + ควบคุมผ่านปุ่มวงกลม) ---
+        const YOUTUBE_VIDEO_ID = "ed8WFxCDPAk";
+        let ytPlayer = null;
+        let isYtReady = false;
+        let isMusicPlaying = true;
+        let userExplicitlyMuted = false;
 
-        async function toggleMusic() {
+        function updateMusicButtonUI(playing) {
             const btn = document.getElementById('music-toggle-btn');
             const icon = document.getElementById('music-icon');
             const label = document.getElementById('music-label');
+            if (!btn || !icon || !label) return;
 
-            if (!isMusicPlaying) {
-                try {
-                    await Tone.start();
-                    if (!synth) {
-                        synth = new Tone.PolySynth(Tone.Synth, {
-                            oscillator: { type: "sine" },
-                            envelope: { attack: 0.05, decay: 0.2, sustain: 0.2, release: 0.8 }
-                        }).toDestination();
-                        synth.volume.value = -14; // เสียงเบาๆ ละมุนหู
+            btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
 
-                        // ทำนองกล่องดนตรีคาวาอี้
-                        const notes = ["C5", "E5", "G5", "B5", "A5", "G5", "E5", "D5"];
-                        let step = 0;
-                        musicLoop = new Tone.Loop((time) => {
-                            synth.triggerAttackRelease(notes[step % notes.length], "8n", time);
-                            step++;
-                        }, "4n");
-                    }
-                    Tone.Transport.start();
-                    musicLoop.start(0);
-                    isMusicPlaying = true;
-                    icon.className = "fa-solid fa-music text-[#E56B92] animate-bounce";
-                    label.textContent = "กำลังเล่น ♪";
-                    btn.classList.add("bg-[#FFEBF0]", "border-[#F48FB1]");
-                    showToast("เปิดเสียงดนตรีกล่องเพลงแล้ว ♪", "pink");
-                } catch (e) {
-                    showToast("ไม่สามารถเปิดเสียงได้ในเบราว์เซอร์นี้", "error");
-                }
+            if (playing) {
+                icon.className = "fa-solid fa-music text-[#E56B92] animate-bounce";
+                label.textContent = "กำลังเล่น ♪";
+                btn.title = "กดเพื่อปิดเสียงเพลง";
+                btn.classList.add("bg-[#FFEBF0]", "border-[#F48FB1]");
+                btn.classList.remove("bg-white/95", "border-[#FFB6C1]");
             } else {
-                if (musicLoop) musicLoop.stop();
-                Tone.Transport.stop();
-                isMusicPlaying = false;
                 icon.className = "fa-solid fa-volume-xmark text-[#F48FB1]";
                 label.textContent = "เปิดเพลง ♪";
+                btn.title = "กดเพื่อเปิดเสียงเพลง";
                 btn.classList.remove("bg-[#FFEBF0]", "border-[#F48FB1]");
-                showToast("ปิดเสียงดนตรีแล้ว", "pink");
+                btn.classList.add("bg-white/95", "border-[#FFB6C1]");
+            }
+        }
+
+        function initYoutubePlayer() {
+            if (ytPlayer || typeof YT === 'undefined' || !YT.Player) return;
+            ytPlayer = new YT.Player('youtube-bg-player', {
+                height: '1',
+                width: '1',
+                videoId: YOUTUBE_VIDEO_ID,
+                playerVars: {
+                    autoplay: 1,
+                    controls: 0,
+                    disablekb: 1,
+                    fs: 0,
+                    loop: 1,
+                    playlist: YOUTUBE_VIDEO_ID,
+                    playsinline: 1,
+                    rel: 0
+                },
+                events: {
+                    onReady: function(event) {
+                        isYtReady = true;
+                        event.target.setVolume(45);
+                        if (!userExplicitlyMuted) {
+                            event.target.unMute();
+                            event.target.playVideo();
+                            isMusicPlaying = true;
+                            updateMusicButtonUI(true);
+                        } else {
+                            event.target.mute();
+                            event.target.pauseVideo();
+                            isMusicPlaying = false;
+                            updateMusicButtonUI(false);
+                        }
+                    },
+                    onStateChange: function(event) {
+                        if (userExplicitlyMuted) {
+                            isMusicPlaying = false;
+                            updateMusicButtonUI(false);
+                            return;
+                        }
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            isMusicPlaying = true;
+                            updateMusicButtonUI(true);
+                        } else if (event.data === YT.PlayerState.PAUSED) {
+                            isMusicPlaying = false;
+                            updateMusicButtonUI(false);
+                        } else if (event.data === YT.PlayerState.ENDED) {
+                            if (isMusicPlaying && !userExplicitlyMuted) {
+                                event.target.playVideo();
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function onYouTubeIframeAPIReady() {
+            initYoutubePlayer();
+        }
+
+        // รองรับกรณีเบราว์เซอร์บล็อก Autoplay มีเสียง: ทันทีที่ผู้ใช้แตะหน้าจอครั้งแรก (ยกเว้นปุ่มเพลง) ให้เริ่มเล่นเพลงทันที
+        function unlockAutoplayOnFirstInteraction(event) {
+            if (event && event.target && event.target.closest && event.target.closest('#music-toggle-btn')) {
+                document.removeEventListener('pointerdown', unlockAutoplayOnFirstInteraction);
+                document.removeEventListener('keydown', unlockAutoplayOnFirstInteraction);
+                return;
+            }
+            if (!userExplicitlyMuted && isYtReady && ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
+                const stateCode = ytPlayer.getPlayerState();
+                if (stateCode !== YT.PlayerState.PLAYING || ytPlayer.isMuted()) {
+                    ytPlayer.unMute();
+                    ytPlayer.setVolume(45);
+                    ytPlayer.playVideo();
+                    isMusicPlaying = true;
+                    updateMusicButtonUI(true);
+                }
+            }
+            document.removeEventListener('pointerdown', unlockAutoplayOnFirstInteraction);
+            document.removeEventListener('keydown', unlockAutoplayOnFirstInteraction);
+        }
+        document.addEventListener('pointerdown', unlockAutoplayOnFirstInteraction, { passive: true });
+        document.addEventListener('keydown', unlockAutoplayOnFirstInteraction, { passive: true });
+
+        function toggleMusic() {
+            if (!ytPlayer && typeof YT !== 'undefined' && YT.Player) {
+                initYoutubePlayer();
+            }
+
+            const shouldTurnOn = !isMusicPlaying;
+
+            if (shouldTurnOn) {
+                userExplicitlyMuted = false;
+                isMusicPlaying = true;
+                updateMusicButtonUI(true);
+                if (isYtReady && ytPlayer) {
+                    ytPlayer.unMute();
+                    ytPlayer.setVolume(45);
+                    ytPlayer.playVideo();
+                }
+                showToast("เปิดเสียงเพลงพื้นหลังแล้ว ♪", "pink");
+            } else {
+                userExplicitlyMuted = true;
+                isMusicPlaying = false;
+                updateMusicButtonUI(false);
+                if (isYtReady && ytPlayer) {
+                    ytPlayer.mute();
+                    ytPlayer.pauseVideo();
+                }
+                showToast("ปิดเสียงเพลงแล้ว", "pink");
             }
         }
 
@@ -980,13 +1067,15 @@
             // อัปเดตรูปปุ่มมงกุฎมุมซ้ายบน (หากแอดมินเปลี่ยน)
             const adminIconImg = document.getElementById('admin-icon-img');
             const adminIconFallback = document.getElementById('admin-icon-fallback');
-            if (state.adminIconUrl) {
-                adminIconImg.src = state.adminIconUrl;
-                adminIconImg.classList.remove('hidden');
-                adminIconFallback.classList.add('hidden');
-            } else {
-                adminIconImg.classList.add('hidden');
-                adminIconFallback.classList.remove('hidden');
+            if (adminIconImg && adminIconFallback) {
+                if (state.adminIconUrl) {
+                    adminIconImg.src = state.adminIconUrl;
+                    adminIconImg.classList.remove('hidden');
+                    adminIconFallback.classList.add('hidden');
+                } else {
+                    adminIconImg.classList.add('hidden');
+                    adminIconFallback.classList.remove('hidden');
+                }
             }
 
             // อัปเดตรูปสติกเกอร์กระต่าย (หากแอดมินเปลี่ยน)
@@ -1438,6 +1527,8 @@
         // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บ
         window.onload = function() {
             renderAll();
+            initYoutubePlayer();
+            updateMusicButtonUI(isMusicPlaying);
         };
     </script>
 </body>
