@@ -34,7 +34,6 @@
             }
         }
     </script>
-
     <style>
         /* ป้องกันการเลื่อนซ้ายขวาเกินขอบจอในมือถือและแท็บเล็ต */
         html, body {
@@ -42,7 +41,6 @@
             max-width: 100%;
             -webkit-tap-highlight-color: transparent;
         }
-
         /* พื้นหลังลายตารางและหัวใจจางๆ สไตล์คาเฟ่/ห้องแชทคาวาอี้ */
         body {
             background-color: #FFF5F7;
@@ -54,7 +52,6 @@
             font-family: 'Prompt', sans-serif;
             color: #7A4956;
         }
-
         /* ขอบลูกไม้ด้านล่างของ Header ตามแบบร่าง */
         .scalloped-bottom {
             position: relative;
@@ -71,7 +68,6 @@
             background-repeat: repeat-x;
             z-index: 10;
         }
-
         /* หางกล่องข้อความฝั่งร้านค้า (ซ้าย) */
         .chat-bubble-left {
             position: relative;
@@ -99,7 +95,6 @@
             border-style: solid;
             border-color: transparent #FFFFFF transparent transparent;
         }
-
         /* หางกล่องข้อความฝั่งลูกค้า/รีวิว (ขวา) */
         .chat-bubble-right {
             position: relative;
@@ -127,7 +122,6 @@
             border-style: solid;
             border-color: transparent transparent transparent #FFE4EC;
         }
-
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -139,7 +133,6 @@
             background: #FFB6C1;
             border-radius: 10px;
         }
-
         /* Animation สติกเกอร์เด้งดึ๋ง */
         @keyframes gentleBounce {
             0%, 100% { transform: translateY(0); }
@@ -148,7 +141,6 @@
         .sticker-float {
             animation: gentleBounce 3s ease-in-out infinite;
         }
-
         /* Animation ตัวโน้ตหมุนนุ่มนวลขณะเพลงกำลังเล่น */
         @keyframes spinNote {
             0% { transform: rotate(0deg); }
@@ -158,33 +150,32 @@
             animation: spinNote 4s linear infinite;
             display: inline-block;
         }
-
-        /* ดีไซน์ปุ่มเล่นเพลงแบบแผ่นเสียงไวนิลคาวาอี้ + แถบอีควอไลเซอร์ */
+        /* ดีไซน์ปุ่มเล่นเพลงแบบแผ่นเสียงไวนิลคาวาอี้ขนาดกะทัดรัด (Mini Compact) */
         .kawaii-vinyl-btn {
             position: relative;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            height: 40px;
-            padding: 3px 11px 3px 4px;
+            gap: 4px;
+            height: 30px;
+            padding: 2px 8px 2px 3px;
             border-radius: 999px;
             background: linear-gradient(180deg, #FFFFFF 0%, #FFF4F8 100%);
-            border: 2px solid #FFB6C1;
-            box-shadow: 0 4px 12px rgba(244, 143, 177, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.78);
+            border: 1.5px solid #FFB6C1;
+            box-shadow: 0 3px 8px rgba(244, 143, 177, 0.18), 0 0 0 1.5px rgba(255, 255, 255, 0.78);
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
         .kawaii-vinyl-btn:hover {
             border-color: #F48FB1;
-            box-shadow: 0 6px 16px rgba(244, 143, 177, 0.28), 0 0 0 2px rgba(255, 255, 255, 0.92);
+            box-shadow: 0 4px 12px rgba(244, 143, 177, 0.25), 0 0 0 1.5px rgba(255, 255, 255, 0.92);
         }
         .vinyl-disc {
             position: relative;
-            width: 30px;
-            height: 30px;
+            width: 22px;
+            height: 22px;
             border-radius: 999px;
             background: conic-gradient(from 45deg, #FF9EBB, #FFD6E0, #F48FB1, #FFEBF0, #FF9EBB);
-            border: 1.5px solid #FFFFFF;
-            box-shadow: inset 0 0 0 2px rgba(229, 107, 146, 0.25), 0 2px 5px rgba(229, 107, 146, 0.22);
+            border: 1px solid #FFFFFF;
+            box-shadow: inset 0 0 0 1.5px rgba(229, 107, 146, 0.22), 0 1px 3px rgba(229, 107, 146, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -193,38 +184,38 @@
         .vinyl-disc::before {
             content: '';
             position: absolute;
-            inset: 4px;
+            inset: 2.5px;
             border-radius: 999px;
-            border: 1px dashed rgba(255, 255, 255, 0.75);
+            border: 1px dashed rgba(255, 255, 255, 0.78);
             pointer-events: none;
         }
         .vinyl-disc-paused {
             background: linear-gradient(135deg, #F5E6EB 0%, #EAD5DC 100%);
-            box-shadow: inset 0 0 0 1.5px rgba(184, 122, 140, 0.2);
+            box-shadow: inset 0 0 0 1px rgba(184, 122, 140, 0.2);
         }
         .vinyl-center-core {
-            width: 15px;
-            height: 15px;
+            width: 11px;
+            height: 11px;
             border-radius: 999px;
             background: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 1px 2px rgba(166, 94, 114, 0.2);
+            box-shadow: 0 1px 2px rgba(166, 94, 114, 0.18);
         }
         @keyframes eqWave {
-            0%, 100% { height: 4px; }
-            50% { height: 12px; }
+            0%, 100% { height: 3px; }
+            50% { height: 9px; }
         }
         .eq-bars {
             display: inline-flex;
             align-items: flex-end;
-            gap: 2px;
-            height: 12px;
+            gap: 1.5px;
+            height: 9px;
         }
         .eq-bar {
-            width: 2.5px;
-            height: 4px;
+            width: 2px;
+            height: 3px;
             border-radius: 999px;
             background: #E56B92;
         }
@@ -232,10 +223,9 @@
         .eq-bars-active .eq-bar:nth-child(2) { animation: eqWave 0.75s ease-in-out infinite 0.2s; }
         .eq-bars-active .eq-bar:nth-child(3) { animation: eqWave 0.75s ease-in-out infinite 0.4s; }
         .eq-bars-paused .eq-bar {
-            height: 4px;
+            height: 3px;
             background: #C996A6;
         }
-
         /* กรอบแบนเนอร์สไตล์มินิมอลน่ารักเข้ากับธีมเว็บ */
         .coquette-banner-frame {
             position: relative;
@@ -283,7 +273,6 @@
         .coquette-banner-bottom-gem {
             display: none;
         }
-
         /* กรอบโลโก้วงกลมมินิมอลน่ารัก */
         .coquette-logo-wrapper {
             position: relative;
@@ -330,7 +319,6 @@
         .coquette-wing-right {
             display: none;
         }
-
         /* กรอบป้ายชื่อร้านมินิมอลน่ารักด้านล่างโลโก้ */
         .coquette-name-plate {
             position: relative;
@@ -354,7 +342,6 @@
         .coquette-name-bow-right {
             display: none;
         }
-
         /* กรอบสติกเกอร์และป้ายขอบคุณสไตล์คาวาอี้พาสเทลให้เข้าชุดกับกรอบโลโก้และปุ่ม */
         .kawaii-sticker-frame {
             position: relative;
@@ -370,7 +357,6 @@
             border: 1px dashed #FFD1DC;
             pointer-events: none;
         }
-
         .kawaii-thank-pill {
             position: relative;
             display: inline-flex;
@@ -388,7 +374,6 @@
             border: 1px dashed #FFE0E9;
             pointer-events: none;
         }
-
         /* สไตล์ปุ่มธีมคาวาอี้พาสเทลให้เข้ากับกรอบโลโก้และแบนเนอร์ */
         .kawaii-btn-circle {
             position: relative;
@@ -408,7 +393,6 @@
         .kawaii-btn-circle:hover {
             box-shadow: 0 6px 16px rgba(244, 143, 177, 0.26), 0 0 0 2px rgba(255, 255, 255, 0.9);
         }
-
         .kawaii-btn-square {
             position: relative;
             background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F8 100%);
@@ -424,7 +408,6 @@
             border: 1px dashed #FFD6E0;
             pointer-events: none;
         }
-
         .kawaii-btn-primary {
             position: relative;
             background: linear-gradient(135deg, #FF9EBB 0%, #E56B92 100%);
@@ -439,15 +422,12 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
     <!-- ตัวเล่นเพลง YouTube แบบซ่อนสำหรับเปิดคลอพื้นหลัง -->
     <div id="youtube-bg-player-wrapper" class="fixed -left-[9999px] -top-[9999px] w-px h-px overflow-hidden pointer-events-none opacity-0" aria-hidden="true">
         <div id="youtube-bg-player"></div>
     </div>
-
     <!-- แจ้งเตือนแบบ Toast (แทน alert) -->
     <div id="toast-container" class="fixed top-20 left-3 right-3 sm:left-auto sm:right-4 z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
-
     <!-- =====================================================================
          1. TOP HEADER BAR (คงตำแหน่งตามภาพแบบร่าง: ซ้าย-ปุ่มแอดมิน, กลาง-ชื่อร้าน, ขวา-ปุ่มเพลง)
          ===================================================================== -->
@@ -462,22 +442,19 @@
                     <i class="fa-solid fa-sliders text-sm"></i>
                 </button>
             </div>
-
             <!-- ตรงกลาง: ชื่อเว็บไซต์ Aurelia Store -->
             <div class="absolute inset-x-16 sm:inset-x-24 flex items-center justify-center pointer-events-none">
                 <h1 id="header-store-name" class="font-logo text-xl sm:text-2xl md:text-3xl text-[#E56B92] drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] tracking-wide truncate text-center">
                     Aurelia Store
                 </h1>
             </div>
-
-            <!-- ด้านขวา: ปุ่มเปิด/ปิดเพลง -->
+            <!-- ด้านขวา: ปุ่มเปิด/ปิดเพลง (ปรับขนาดกะทัดรัด) -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 z-10">
-                <!-- ปุ่มควบคุมเพลงพื้นหลัง (ดีไซน์แผ่นเสียงไวนิลพาสเทลพร้อมแถบคลื่นเสียง) -->
                 <button onclick="toggleMusic()" id="music-toggle-btn" title="กดเพื่อปิดเสียงเพลง" aria-pressed="true"
                     class="kawaii-vinyl-btn hover:scale-105 active:scale-95">
                     <span id="vinyl-disc" class="vinyl-disc music-note-spin">
                         <span class="vinyl-center-core">
-                            <i id="music-icon" class="fa-solid fa-music text-[9px] text-[#E56B92]"></i>
+                            <i id="music-icon" class="fa-solid fa-music text-[7px] text-[#E56B92]"></i>
                         </span>
                     </span>
                     <span id="eq-bars" class="eq-bars eq-bars-active" aria-hidden="true">
@@ -485,14 +462,13 @@
                         <span class="eq-bar"></span>
                         <span class="eq-bar"></span>
                     </span>
-                    <span id="music-label" class="font-thai-cute font-bold text-[11px] text-[#E56B92] tracking-wide leading-none pr-0.5">
+                    <span id="music-label" class="font-thai-cute font-bold text-[9.5px] text-[#E56B92] tracking-wide leading-none">
                         ON
                     </span>
                 </button>
             </div>
         </div>
     </header>
-
     <!-- =====================================================================
          2. STOREFRONT VIEW (เน้นแสดงผลบนมือถือเป็นหลัก และขยายสมดุลบน iPad / คอมพิวเตอร์)
          ===================================================================== -->
@@ -507,7 +483,6 @@
                     <span class="text-xs leading-none">🎀</span>
                     <span class="text-[10px] text-[#F497B6]">✦</span>
                 </div>
-
                 <div class="coquette-banner-inner flex items-center justify-center">
                     <img id="store-banner-img" 
                          src="https://i.pinimg.com/736x/a2/bd/7b/a2bd7b8c9d4e5f6a7b8c9d0e1f2a3b4c.jpg" 
@@ -515,10 +490,8 @@
                          alt="Aurelia Store Banner" 
                          class="w-full h-full object-cover object-[50%_38%]">
                 </div>
-
                 <div class="coquette-banner-bottom-gem">♡</div>
             </div>
-
             <!-- โลโก้จัดกึ่งกลางคาบเกี่ยวขอบแบนเนอร์ และชื่อร้านอยู่บรรทัดถัดลงมา -->
             <div class="relative z-20 -mt-10 sm:-mt-12 md:-mt-14 flex flex-col items-center gap-2.5 sm:gap-3.5 px-2">
                 <div class="coquette-logo-wrapper shrink-0">
@@ -532,7 +505,6 @@
                              class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full object-cover object-center border-2 border-[#FFEBF0]">
                     </div>
                 </div>
-
                 <!-- ชื่อร้านอยู่บรรทัดต่อจากรูปโลโก้ตรงกลาง -->
                 <div class="min-w-0 max-w-full flex flex-col items-center">
                     <div class="coquette-name-plate max-w-full px-4 sm:px-6 py-1.5 sm:py-2">
@@ -542,16 +514,15 @@
                         </h2>
                         <span class="text-[11px] text-[#F48FB1] shrink-0">✿</span>
                     </div>
-
                     <!-- เส้นตกแต่งประดับโบว์สีชมพูพาสเทลใต้ชื่อร้าน -->
                     <div class="mt-2.5 sm:mt-3 mb-0 flex items-center justify-center w-full max-w-full px-2" aria-hidden="true">
                         <span class="font-thai-cute text-sm sm:text-base md:text-lg font-medium text-[#E56B92] tracking-wide text-center leading-normal break-words">
                             ──── ⋆. 𐙚 ̊ 𖾕𖾝꙼ᩚ𛲕𖾟𑄝੭ ᝰ.ᐟ ────
                         </span>
                     </div>
+                </div>
             </div>
         </section>
-
     <!-- กรอบแยกสำหรับปุ่มแชนเนลคาวาอี้กึ่งกลางระหว่างอิโมติคอนกับหัวข้อรีวิว -->
     <div class="my-1.5 sm:my-2 bg-gradient-to-b from-white to-[#FFF9FB] hover:to-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 border-2 border-[#FFC2D4] shadow-[0_6px_16px_rgba(244,143,177,0.14),0_0_0_2px_rgba(255,255,255,0.75)] transition-all hover:-translate-y-0.5 active:scale-[0.99]">
         <button type="button" onclick="openContactModal()" class="w-full flex items-center justify-between gap-2.5 sm:gap-3 group cursor-pointer">
@@ -585,7 +556,6 @@
             </div>
         </button>
     </div>
-
     <!-- กรอบข้อความหัวข้อรีวิว -->
     <div class="mt-3.5 sm:mt-4 mb-3.5 sm:mb-4 flex justify-center">
         <div class="inline-flex items-center gap-2 sm:gap-2.5 bg-white/95 px-4 sm:px-6 py-1.5 sm:py-2 rounded-full border border-[#F7B2C8] shadow-[0_6px_16px_rgba(229,107,146,0.14)] max-w-full">
@@ -596,10 +566,8 @@
             <span class="text-xs text-[#F48FB1] shrink-0">✦</span>
         </div>
     </div>
-
-    <!-- พื้นที่ห้องแชทรีวิว (ปรับระยะห่างและสัดส่วนบับเบิลให้พอดีจอมือถือเป็นหลัก และสวยบน iPad/คอม) -->
+    <!-- พื้นที่ห้องแชทรีวิว -->
     <div class="space-y-4 sm:space-y-5">
-
             <!-- ข้อความฝั่งซ้าย: ข้อมูลแนะนำร้าน -->
             <div class="flex items-start gap-2 sm:gap-2.5">
                 <img id="chat-avatar-1" src="https://placehold.co/100x100/FFB6C1/FFFFFF?text=AS" alt="Admin" class="w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full border-2 border-[#FFB6C1] bg-white shrink-0 object-cover shadow-sm">
@@ -615,12 +583,10 @@
                     </div>
                 </div>
             </div>
-
             <!-- รายการรีวิวที่ผ่านการอนุมัติแล้ว -->
             <div id="approved-reviews-list" class="space-y-3.5 sm:space-y-4">
                 <!-- จะถูก Render ด้วย JavaScript -->
             </div>
-
             <!-- สติกเกอร์ตัวการ์ตูนและป้ายขอบคุณ -->
             <div class="pt-3 sm:pt-4 pb-1 flex flex-col items-center justify-center relative">
                 <div class="relative sticker-float">
@@ -652,12 +618,10 @@
                     <span class="text-[10px] text-[#F48FB1]">✿</span>
                 </div>
             </div>
-
         </div>
     </main>
-
     <!-- =====================================================================
-         3. BOTTOM ACTION BAR (ปรับให้แตะง่ายบนมือถือและรองรับ Safe Area ของ iPhone/Android)
+         3. BOTTOM ACTION BAR
          ===================================================================== -->
     <div id="bottom-chat-bar" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFD6E0]/95 backdrop-blur-xs border-t-2 border-[#FFC2D4] px-2.5 sm:px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_15px_rgba(244,143,177,0.15)]">
         <div class="w-full max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto flex items-center gap-2 sm:gap-3">
@@ -667,7 +631,6 @@
                 class="kawaii-btn-circle w-11 h-11 rounded-full text-[#E56B92] flex items-center justify-center shrink-0 hover:scale-105 active:scale-95">
                 <i class="fa-solid fa-address-book text-base"></i>
             </button>
-
             <!-- ปุ่มตรงกลาง: กดเพื่อเปิดหน้าต่างเขียนรีวิว -->
             <button onclick="openReviewModal()" 
                 class="flex-1 min-w-0 h-11 bg-gradient-to-b from-white to-[#FFF8FA] hover:to-white text-left px-3 sm:px-4 rounded-full border-2 border-[#FFB6C1] flex items-center justify-between gap-2 shadow-[0_3px_10px_rgba(244,143,177,0.15),inset_0_1px_2px_rgba(255,255,255,0.9)] transition-all hover:border-[#F48FB1] active:scale-[0.99] group">
@@ -679,7 +642,6 @@
                     + เขียนรีวิว
                 </span>
             </button>
-
             <!-- ปุ่มขวาล่าง -->
             <button onclick="openReviewModal()" title="ส่งรีวิว"
                 class="kawaii-btn-primary w-11 h-11 rounded-full text-white flex items-center justify-center shrink-0 hover:scale-105 active:scale-95">
@@ -687,9 +649,8 @@
             </button>
         </div>
     </div>
-
     <!-- =====================================================================
-         4. MODAL: ฟอร์มเขียนรีวิวลูกค้า (ปรับเป็น Bottom Sheet บนมือถือ และ Modal กึ่งกลางบน iPad/คอม)
+         4. MODAL: ฟอร์มเขียนรีวิวลูกค้า
          ===================================================================== -->
     <div id="review-modal" class="fixed inset-0 z-50 hidden bg-[#7A4956]/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white w-full max-w-md md:max-w-lg rounded-t-3xl sm:rounded-3xl border-t-4 sm:border-4 border-[#FFD6E0] shadow-xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
@@ -702,7 +663,6 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
             <!-- Form Body -->
             <form id="review-form" onsubmit="submitReview(event)" class="p-4 sm:p-5 space-y-3.5 sm:space-y-4 max-h-[82vh] overflow-y-auto pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                 <div>
@@ -710,7 +670,6 @@
                     <input type="text" id="rev-name" required placeholder="เช่น น้องมิ้นท์, คุณพลอย..." 
                         class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#FFE4EC] focus:border-[#F48FB1] focus:outline-none text-sm bg-[#FFF9FA]">
                 </div>
-
                 <div>
                     <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">ให้คะแนนความประทับใจ *</label>
                     <div class="flex gap-2" id="star-selector">
@@ -722,13 +681,11 @@
                     </div>
                     <input type="hidden" id="rev-rating" value="5">
                 </div>
-
                 <div>
                     <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">ข้อความรีวิว *</label>
                     <textarea id="rev-text" rows="3" required placeholder="เล่าความประทับใจเกี่ยวกับสินค้าหรือบริการของ Aurelia Store ได้เลยค่า..." 
                         class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#FFE4EC] focus:border-[#F48FB1] focus:outline-none text-sm bg-[#FFF9FA]"></textarea>
                 </div>
-
                 <!-- ส่วนแนบรูปหลักฐาน -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
@@ -746,21 +703,18 @@
                         <input type="file" id="rev-image" accept="image/*" onchange="previewReviewImage(event)" class="hidden">
                     </label>
                 </div>
-
                 <div class="bg-[#FFF5F7] p-3 rounded-xl border border-[#FFE4EC] text-[11px] text-[#A65E72] flex items-start gap-2">
                     <i class="fa-solid fa-circle-info text-[#F48FB1] mt-0.5"></i>
                     <span>รีวิวของคุณจะถูกส่งไปยังระบบหลังบ้านเพื่อรอแอดมินตรวจสอบและอนุมัติก่อนแสดงผลหน้าเว็บไซต์นะคะ</span>
                 </div>
-
                 <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-[#F48FB1] to-[#E56B92] text-white font-thai-cute font-bold text-sm shadow-md hover:opacity-95 transition-opacity active:scale-[0.99]">
                     ส่งรีวิวให้แอดมินตรวจสอบ ♡
                 </button>
             </form>
         </div>
     </div>
-
     <!-- =====================================================================
-         [NEW] MODAL: ป๊อปอัพช่องทางการติดต่อ (Contact Us Popup)
+         MODAL: ป๊อปอัพช่องทางการติดต่อ (Contact Us Popup)
          ===================================================================== -->
     <div id="contact-modal" class="fixed inset-0 z-50 hidden bg-[#7A4956]/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeContactModal()">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t-4 sm:border-4 border-[#FFD6E0] shadow-xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
@@ -773,7 +727,6 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
             <!-- Body -->
             <div class="p-4 sm:p-5 space-y-4 max-h-[80vh] overflow-y-auto pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                 <div class="flex items-center gap-3 bg-[#FFF8FA] p-3 rounded-2xl border border-[#FFE4EC]">
@@ -789,15 +742,15 @@
                         </p>
                     </div>
                 </div>
-
                 <div id="contact-modal-list" class="space-y-2.5">
                     <!-- รายการช่องทางติดต่อจะถูก Render ด้วย JavaScript -->
                 </div>
             </div>
         </div>
     </div>
-
-    <!-- พื้นที่ห้องแชทรีวิว (ปรับระยะห่างและสัดส่วนบับเบิลให้พอดีจอมือถือเป็นหลัก และสวยบน iPad/คอม) -->
+    <!-- =====================================================================
+         MODAL: ป๊อปอัพแก้ไขข้อมูลร้านและรูปภาพ
+         ===================================================================== -->
     <div id="edit-store-modal" class="fixed inset-0 z-50 hidden bg-[#7A4956]/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeStoreEditModal()">
         <div class="bg-white w-full max-w-lg md:max-w-xl rounded-t-3xl sm:rounded-3xl border-t-4 sm:border-4 border-[#FFD6E0] shadow-xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
             <!-- Header Modal -->
@@ -809,26 +762,22 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
             <!-- Form Body -->
             <div class="p-4 sm:p-5 space-y-4 max-h-[82vh] overflow-y-auto pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                 <div class="space-y-3.5">
                     <h4 class="font-thai-cute font-bold text-sm text-[#E56B92] border-b border-[#FFEBF0] pb-2 flex items-center gap-2">
                         <i class="fa-solid fa-store"></i> 2. แก้ไขข้อมูลร้านและรูปภาพ
                     </h4>
-
                     <div>
                         <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">ชื่อร้านค้า</label>
                         <input type="text" id="admin-store-name" value="Aurelia Store" 
                             class="w-full px-3 py-2.5 rounded-xl border border-[#FFD6E0] text-sm focus:outline-none focus:border-[#F48FB1]">
                     </div>
-
                     <div>
                         <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">ข้อความแนะนำร้านในบับเบิลแชท</label>
                         <textarea id="admin-store-bio" rows="2" 
                             class="w-full px-3 py-2.5 rounded-xl border border-[#FFD6E0] text-sm focus:outline-none focus:border-[#F48FB1]">ยินดีต้อนรับสู่ Aurelia Store ค่า 🎀 แหล่งรวมสินค้าสุดคิวท์ คัดสรรคุณภาพเพื่อคุณลูกค้าโดยเฉพาะ สามารถกดปุ่มด้านล่างเพื่อเขียนรีวิวได้เลยนะคะ!</textarea>
                     </div>
-
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">เปลี่ยนรูปโลโก้ร้าน</label>
@@ -847,13 +796,11 @@
                             <input type="file" accept="image/*" onchange="updateStoreImage(event, 'sticker')" class="w-full text-xs text-[#A65E72] file:mr-2 file:py-2 file:px-3 file:rounded-full file:border-0 file:text-xs file:bg-[#FFE4EC] file:text-[#D86C8C] hover:file:bg-[#FFD6E0]">
                         </div>
                     </div>
-
-                    <!-- ตั้งค่าปุ่มแชนเนล (รูปปุ่ม, ชื่อปุ่ม, แฮนเดิล และรายละเอียด) -->
+                    <!-- ตั้งค่าปุ่มแชนเนล -->
                     <div class="bg-[#FFF8FA] p-3.5 rounded-2xl border border-[#FFD6E0] space-y-3">
                         <p class="font-thai-cute font-bold text-xs text-[#D86C8C] flex items-center gap-1.5">
                             <i class="fa-solid fa-sparkles"></i> ตั้งค่าปุ่มแชนเนล (การ์ดเปิดป๊อปอัพ Contact)
                         </p>
-
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
                                 <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">ชื่อปุ่มแชนเนล</label>
@@ -866,13 +813,11 @@
                                     class="w-full px-3 py-2 rounded-xl border border-[#FFD6E0] bg-white text-xs focus:outline-none focus:border-[#F48FB1]">
                             </div>
                         </div>
-
                         <div>
                             <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">รายละเอียดของปุ่มแชนเนล</label>
                             <input type="text" id="admin-channel-sub" value="Every review tells a story. Thank you for being part of our little pink world."
                                 class="w-full px-3 py-2 rounded-xl border border-[#FFD6E0] bg-white text-xs focus:outline-none focus:border-[#F48FB1]">
                         </div>
-
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-0.5">
                             <div class="flex-1">
                                 <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">เปลี่ยนรูปปุ่มแชนเนล</label>
@@ -883,18 +828,15 @@
                             </button>
                         </div>
                     </div>
-
                     <button onclick="saveStoreSettings()" class="w-full py-3 rounded-full bg-[#F48FB1] hover:bg-[#E56B92] text-white font-thai-cute font-bold text-xs sm:text-sm shadow-xs transition-colors active:scale-[0.99]">
                         บันทึกข้อมูลร้านค้า ✓
                     </button>
                 </div>
-
                 <!-- 3. จัดการและเพิ่มช่องทางการติดต่อ -->
                 <div class="space-y-3 pt-4 border-t border-[#FFEBF0]">
                     <h4 class="font-thai-cute font-bold text-sm text-[#E56B92] border-b border-[#FFEBF0] pb-2 flex items-center gap-2">
                         <i class="fa-solid fa-share-nodes"></i> 3. จัดการช่องทางติดต่อ (Contact Us)
                     </h4>
-
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <select id="new-contact-platform" class="px-3 py-2.5 rounded-xl border border-[#FFD6E0] text-xs bg-[#FFF9FA] focus:outline-none">
                             <option value="facebook">Facebook</option>
@@ -909,7 +851,6 @@
                     <button onclick="addContactChannel()" class="w-full py-2.5 rounded-full bg-[#FFE4EC] hover:bg-[#FFD6E0] text-[#D86C8C] font-thai-cute font-bold text-xs transition-colors active:scale-[0.99]">
                         + เพิ่มช่องทางการติดต่อ
                     </button>
-
                     <div id="admin-contacts-list" class="space-y-2 pt-1">
                         <!-- Render ด้วย JS -->
                     </div>
@@ -917,22 +858,8 @@
             </div>
         </div>
     </div>
-
     <!-- =====================================================================
-         [NEW] MODAL: ป๊อปอัพแก้ไขข้อมูลร้านและรูปภาพ (รองรับมือถือเป็น Bottom Sheet และพอดีบน iPad/คอม)
-         ===================================================================== -->
-    <div id="edit-store-modal" class="fixed inset-0 z-50 hidden bg-[#7A4956]/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeStoreEditModal()">
-        <div class="bg-white w-full max-w-lg md:max-w-xl rounded-t-3xl sm:rounded-3xl border-t-4 sm:border-4 border-[#FFD6E0] shadow-xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
-                    <div id="admin-contacts-list" class="space-y-2 pt-1">
-                        <!-- Render ด้วย JS -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         5. ADMIN BACKEND PANEL (ปรับขนาดให้ใช้งานสะดวกบนมือถือเป็นหลัก และพอดีบน iPad/คอม)
+         5. ADMIN BACKEND PANEL
          ===================================================================== -->
     <section id="admin-view" class="hidden flex-1 w-full max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto px-3 sm:px-5 pt-5 sm:pt-6 pb-20">
         <!-- แถบแจ้งเตือนสถานะ Demo -->
@@ -948,7 +875,6 @@
                 ← กลับไปดูหน้าร้าน
             </button>
         </div>
-
         <div class="space-y-4">
             <!-- ปุ่มแก้ไขข้อมูลร้านอยู่ข้างบน 1. จัดการและอนุมัติรีวิว -->
             <button onclick="openStoreEditModal()" 
@@ -956,7 +882,6 @@
                 <i class="fa-solid fa-store"></i>
                 <span>แก้ไขข้อมูลร้าน</span>
             </button>
-
             <!-- กล่องที่ 1: จัดการอนุมัติรีวิว & ตั้งค่าบังคับแนบรูปหลักฐาน -->
             <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-[#FFD6E0] shadow-sm space-y-4">
                 <div class="flex items-center justify-between border-b border-[#FFEBF0] pb-3 gap-2">
@@ -967,7 +892,6 @@
                         รออนุมัติ 1
                     </span>
                 </div>
-
                 <!-- สวิตช์บังคับแนบรูปหลักฐาน -->
                 <div class="bg-[#FFF5F7] p-3 sm:p-3.5 rounded-2xl border border-[#FFD6E0] flex items-center justify-between gap-3">
                     <div class="min-w-0">
@@ -979,7 +903,6 @@
                         <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#F48FB1]"></div>
                     </label>
                 </div>
-
                 <!-- รายการรีวิวทั้งหมดในหลังบ้าน -->
                 <div class="space-y-3 max-h-[60vh] sm:max-h-[480px] overflow-y-auto pr-1" id="admin-reviews-list">
                     <!-- Render ด้วย JS -->
@@ -987,9 +910,8 @@
             </div>
         </div>
     </section>
-
     <!-- =====================================================================
-         JAVASCRIPT LOGIC (ระบบการทำงานทั้งหมดของ Demo)
+         JAVASCRIPT LOGIC
          ===================================================================== -->
     <script>
         // --- 1. ข้อมูลจำลองเริ่มต้น (Mock State) ---
@@ -1052,10 +974,9 @@
                 }
             ]
         };
-
         let uploadedReviewImageBase64 = null;
 
-        // --- 2. ระบบเสียงดนตรีพื้นหลังจาก YouTube (เล่นอัตโนมัติ + ควบคุมผ่านปุ่มวงกลม) ---
+        // --- 2. ระบบเสียงดนตรีพื้นหลังจาก YouTube ---
         const YOUTUBE_VIDEO_ID = "ed8WFxCDPAk";
         let ytPlayer = null;
         let isYtReady = false;
@@ -1069,22 +990,20 @@
             const icon = document.getElementById('music-icon');
             const label = document.getElementById('music-label');
             if (!btn || !icon || !label) return;
-
             btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-
             if (playing) {
                 if (disc) disc.className = "vinyl-disc music-note-spin";
                 if (eqBars) eqBars.className = "eq-bars eq-bars-active";
-                icon.className = "fa-solid fa-music text-[9px] text-[#E56B92]";
+                icon.className = "fa-solid fa-music text-[7px] text-[#E56B92]";
                 label.textContent = "ON";
-                label.className = "font-thai-cute font-bold text-[11px] text-[#E56B92] tracking-wide leading-none pr-0.5";
+                label.className = "font-thai-cute font-bold text-[9.5px] text-[#E56B92] tracking-wide leading-none";
                 btn.title = "กดเพื่อปิดเสียงเพลง";
             } else {
                 if (disc) disc.className = "vinyl-disc vinyl-disc-paused";
                 if (eqBars) eqBars.className = "eq-bars eq-bars-paused";
-                icon.className = "fa-solid fa-volume-xmark text-[9px] text-[#B87A8C]";
+                icon.className = "fa-solid fa-volume-xmark text-[7px] text-[#B87A8C]";
                 label.textContent = "OFF";
-                label.className = "font-thai-cute font-bold text-[11px] text-[#B87A8C] tracking-wide leading-none pr-0.5";
+                label.className = "font-thai-cute font-bold text-[9.5px] text-[#B87A8C] tracking-wide leading-none";
                 btn.title = "กดเพื่อเปิดเสียงเพลง";
             }
         }
@@ -1147,7 +1066,6 @@
             initYoutubePlayer();
         }
 
-        // รองรับกรณีเบราว์เซอร์บล็อก Autoplay มีเสียง: ทันทีที่ผู้ใช้แตะหน้าจอครั้งแรก (ยกเว้นปุ่มเพลง) ให้เริ่มเล่นเพลงทันที
         function unlockAutoplayOnFirstInteraction(event) {
             if (event && event.target && event.target.closest && event.target.closest('#music-toggle-btn')) {
                 document.removeEventListener('pointerdown', unlockAutoplayOnFirstInteraction);
@@ -1174,9 +1092,7 @@
             if (!ytPlayer && typeof YT !== 'undefined' && YT.Player) {
                 initYoutubePlayer();
             }
-
             const shouldTurnOn = !isMusicPlaying;
-
             if (shouldTurnOn) {
                 userExplicitlyMuted = false;
                 isMusicPlaying = true;
@@ -1222,7 +1138,6 @@
             document.getElementById('store-logo-img').src = state.logoUrl;
             document.getElementById('chat-avatar-1').src = state.logoUrl;
             document.getElementById('store-banner-img').src = state.bannerUrl;
-
             const channelAvatar = document.getElementById('channel-card-avatar');
             const channelTitle = document.getElementById('channel-card-title');
             const channelHandle = document.getElementById('channel-card-handle');
@@ -1231,7 +1146,6 @@
             if (channelTitle) channelTitle.textContent = state.channelTitle || `˚₊· ${state.storeName} ♡ ·₊˚`;
             if (channelHandle) channelHandle.textContent = state.channelHandle || state.storeUsername;
             if (channelSub) channelSub.textContent = state.channelSubtitle || '';
-
             const contactModalAvatar = document.getElementById('contact-modal-avatar');
             const contactModalName = document.getElementById('contact-modal-store-name');
             const contactModalUsername = document.getElementById('contact-modal-username');
@@ -1241,7 +1155,6 @@
             if (contactModalUsername) contactModalUsername.textContent = state.storeUsername;
             if (contactModalTagline) contactModalTagline.textContent = state.storeTagline;
 
-            // อัปเดตรูปปุ่มมงกุฎมุมซ้ายบน (หากแอดมินเปลี่ยน)
             const adminIconImg = document.getElementById('admin-icon-img');
             const adminIconFallback = document.getElementById('admin-icon-fallback');
             if (adminIconImg && adminIconFallback) {
@@ -1255,7 +1168,6 @@
                 }
             }
 
-            // อัปเดตรูปสติกเกอร์กระต่าย (หากแอดมินเปลี่ยน)
             const stickerCustomImg = document.getElementById('sticker-custom-img');
             const stickerDefaultSvg = document.getElementById('sticker-default-svg');
             if (state.stickerUrl) {
@@ -1291,12 +1203,10 @@
             const approved = state.reviews.filter(r => r.status === 'approved');
             const topCountEl = document.getElementById('top-approved-count');
             if (topCountEl) topCountEl.textContent = approved.length;
-
             if (approved.length === 0) {
                 container.innerHTML = `<p class="text-center text-xs text-[#B87A8C] py-6 bg-white/60 rounded-2xl">ยังไม่มีรีวิวที่อนุมัติในขณะนี้</p>`;
                 return;
             }
-
             container.innerHTML = approved.map((rev, index) => {
                 const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
                 const imgHtml = rev.image 
@@ -1305,7 +1215,6 @@
                        </div>` 
                     : '';
                 const isRightSide = index % 2 === 1;
-
                 if (isRightSide) {
                     return `
                     <div class="flex justify-end items-end gap-1.5 sm:gap-2 animate-[fadeIn_0.3s_ease-out]">
@@ -1325,7 +1234,6 @@
                         </div>
                     </div>`;
                 }
-
                 return `
                 <div class="flex items-start gap-2 sm:gap-2.5 animate-[fadeIn_0.3s_ease-out]">
                     <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFE4EC] border-2 border-[#FFB6C1] flex items-center justify-center text-[#E56B92] font-thai-cute font-bold text-xs sm:text-sm shrink-0 shadow-xs">
@@ -1371,14 +1279,12 @@
                     </a>`;
                 }).join('');
             }
-
             const modalList = document.getElementById('contact-modal-list');
             if (modalList) {
                 if (state.contacts.length === 0) {
                     modalList.innerHTML = `<p class="text-center text-xs text-[#B87A8C] py-5 bg-[#FFF9FA] rounded-2xl border border-[#FFE4EC]">ยังไม่มีช่องทางการติดต่อในขณะนี้</p>`;
                     return;
                 }
-
                 modalList.innerHTML = state.contacts.map(c => {
                     const style = getPlatformStyle(c.platform);
                     const safeUrl = sanitizeContactUrl(c.url);
@@ -1452,15 +1358,12 @@
             const name = document.getElementById('rev-name').value.trim();
             const rating = parseInt(document.getElementById('rev-rating').value);
             const text = document.getElementById('rev-text').value.trim();
-
             if (state.requireProofImage && !uploadedReviewImageBase64) {
                 showToast("แอดมินตั้งค่าบังคับแนบรูปหลักฐาน กรุณาเลือกรูปภาพก่อนนะคะ", "error");
                 return;
             }
-
             const now = new Date();
             const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-
             state.reviews.unshift({
                 id: Date.now(),
                 name: name,
@@ -1468,10 +1371,8 @@
                 text: text,
                 image: uploadedReviewImageBase64,
                 time: timeStr,
-                status: 'pending' // รอแอดมินอนุมัติเสมอ
+                status: 'pending'
             });
-
-            // รีเซ็ตฟอร์ม
             document.getElementById('review-form').reset();
             uploadedReviewImageBase64 = null;
             document.getElementById('rev-img-preview').classList.add('hidden');
@@ -1479,7 +1380,6 @@
             setRating(5);
             closeReviewModal();
             renderAll();
-
             showToast("ส่งรีวิวเรียบร้อย! รอแอดมินกดอนุมัติในหลังบ้านนะคะ 🎀", "pink");
         }
 
@@ -1489,7 +1389,6 @@
             const storefront = document.getElementById('storefront-view');
             const bottomBar = document.getElementById('bottom-chat-bar');
             const adminView = document.getElementById('admin-view');
-
             if (state.isAdminMode) {
                 storefront.classList.add('hidden');
                 bottomBar.classList.add('hidden');
@@ -1505,11 +1404,9 @@
         }
 
         function renderAdminPanel() {
-            // รายการรีวิวในหลังบ้าน
             const list = document.getElementById('admin-reviews-list');
             const pendingCount = state.reviews.filter(r => r.status === 'pending').length;
             document.getElementById('pending-badge').textContent = `รออนุมัติ ${pendingCount}`;
-
             list.innerHTML = state.reviews.map(rev => {
                 const isPending = rev.status === 'pending';
                 return `
@@ -1535,7 +1432,6 @@
                 </div>`;
             }).join('');
 
-            // รายการช่องทางติดต่อในหลังบ้าน
             const contactList = document.getElementById('admin-contacts-list');
             contactList.innerHTML = state.contacts.map(c => `
                 <div class="flex items-center justify-between bg-[#FFF9FA] px-3 py-2 rounded-xl border border-[#FFE4EC] text-xs">
@@ -1599,13 +1495,11 @@
             const channelTitleInput = document.getElementById('admin-channel-title');
             const channelHandleInput = document.getElementById('admin-channel-handle');
             const channelSubInput = document.getElementById('admin-channel-sub');
-
             state.storeName = nameInput.value.trim() || "Aurelia Store";
             state.storeBio = bioInput.value.trim();
             state.channelTitle = channelTitleInput ? (channelTitleInput.value.trim() || `˚₊· ${state.storeName} ♡ ·₊˚`) : state.channelTitle;
             state.channelHandle = channelHandleInput ? channelHandleInput.value.trim() : state.channelHandle;
             state.channelSubtitle = channelSubInput ? channelSubInput.value.trim() : state.channelSubtitle;
-
             syncStoreInputs();
             renderStoreInfo();
             closeStoreEditModal();
@@ -1645,19 +1539,16 @@
             const platform = document.getElementById('new-contact-platform').value;
             const label = document.getElementById('new-contact-label').value.trim();
             const url = document.getElementById('new-contact-url').value.trim() || '#';
-
             if (!label) {
                 showToast("กรุณากรอกชื่อปุ่มติดต่อก่อนนะคะ", "error");
                 return;
             }
-
             state.contacts.push({
                 id: Date.now(),
                 platform,
                 label,
                 url
             });
-
             document.getElementById('new-contact-label').value = '';
             document.getElementById('new-contact-url').value = '';
             renderAll();
@@ -1680,7 +1571,7 @@
             const toast = document.createElement('div');
             const bgClass = type === 'error' ? 'bg-rose-500 text-white' : 'bg-[#E56B92] text-white';
             toast.className = `${bgClass} px-4 py-2.5 rounded-2xl shadow-lg font-thai-cute text-xs flex items-center gap-2 pointer-events-auto transition-all`;
-            toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '🎀'}</span><span>${message}</span>`;
+            toast.innerHTML = `<span>${type==='error'?'⚠️':'🎀'}</span><span>${message}</span>`;
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
