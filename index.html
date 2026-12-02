@@ -149,6 +149,93 @@
             animation: gentleBounce 3s ease-in-out infinite;
         }
 
+        /* Animation ตัวโน้ตหมุนนุ่มนวลขณะเพลงกำลังเล่น */
+        @keyframes spinNote {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .music-note-spin {
+            animation: spinNote 4s linear infinite;
+            display: inline-block;
+        }
+
+        /* ดีไซน์ปุ่มเล่นเพลงแบบแผ่นเสียงไวนิลคาวาอี้ + แถบอีควอไลเซอร์ */
+        .kawaii-vinyl-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 40px;
+            padding: 3px 11px 3px 4px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF4F8 100%);
+            border: 2px solid #FFB6C1;
+            box-shadow: 0 4px 12px rgba(244, 143, 177, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.78);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+        .kawaii-vinyl-btn:hover {
+            border-color: #F48FB1;
+            box-shadow: 0 6px 16px rgba(244, 143, 177, 0.28), 0 0 0 2px rgba(255, 255, 255, 0.92);
+        }
+        .vinyl-disc {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            background: conic-gradient(from 45deg, #FF9EBB, #FFD6E0, #F48FB1, #FFEBF0, #FF9EBB);
+            border: 1.5px solid #FFFFFF;
+            box-shadow: inset 0 0 0 2px rgba(229, 107, 146, 0.25), 0 2px 5px rgba(229, 107, 146, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .vinyl-disc::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 999px;
+            border: 1px dashed rgba(255, 255, 255, 0.75);
+            pointer-events: none;
+        }
+        .vinyl-disc-paused {
+            background: linear-gradient(135deg, #F5E6EB 0%, #EAD5DC 100%);
+            box-shadow: inset 0 0 0 1.5px rgba(184, 122, 140, 0.2);
+        }
+        .vinyl-center-core {
+            width: 15px;
+            height: 15px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(166, 94, 114, 0.2);
+        }
+        @keyframes eqWave {
+            0%, 100% { height: 4px; }
+            50% { height: 12px; }
+        }
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+        .eq-bar {
+            width: 2.5px;
+            height: 4px;
+            border-radius: 999px;
+            background: #E56B92;
+        }
+        .eq-bars-active .eq-bar:nth-child(1) { animation: eqWave 0.75s ease-in-out infinite 0.0s; }
+        .eq-bars-active .eq-bar:nth-child(2) { animation: eqWave 0.75s ease-in-out infinite 0.2s; }
+        .eq-bars-active .eq-bar:nth-child(3) { animation: eqWave 0.75s ease-in-out infinite 0.4s; }
+        .eq-bars-paused .eq-bar {
+            height: 4px;
+            background: #C996A6;
+        }
+
         /* กรอบแบนเนอร์สไตล์มินิมอลน่ารักเข้ากับธีมเว็บ */
         .coquette-banner-frame {
             position: relative;
@@ -385,11 +472,22 @@
 
             <!-- ด้านขวา: ปุ่มเปิด/ปิดเพลง -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 z-10">
-                <!-- ปุ่มควบคุมเพลงพื้นหลัง (ปุ่มวงกลม) -->
-                <button onclick="toggleMusic()" id="music-toggle-btn" title="เปิด/ปิดเพลง"
-                    class="kawaii-btn-circle w-10 h-10 rounded-full flex items-center justify-center text-[#D86C8C] text-sm hover:scale-105 active:scale-95">
-                    <i id="music-icon" class="fa-solid fa-music text-[#E56B92] animate-bounce"></i>
-                    <span id="music-label" class="sr-only">กำลังเล่น ♪</span>
+                <!-- ปุ่มควบคุมเพลงพื้นหลัง (ดีไซน์แผ่นเสียงไวนิลพาสเทลพร้อมแถบคลื่นเสียง) -->
+                <button onclick="toggleMusic()" id="music-toggle-btn" title="กดเพื่อปิดเสียงเพลง" aria-pressed="true"
+                    class="kawaii-vinyl-btn hover:scale-105 active:scale-95">
+                    <span id="vinyl-disc" class="vinyl-disc music-note-spin">
+                        <span class="vinyl-center-core">
+                            <i id="music-icon" class="fa-solid fa-music text-[9px] text-[#E56B92]"></i>
+                        </span>
+                    </span>
+                    <span id="eq-bars" class="eq-bars eq-bars-active" aria-hidden="true">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </span>
+                    <span id="music-label" class="font-thai-cute font-bold text-[11px] text-[#E56B92] tracking-wide leading-none pr-0.5">
+                        ON
+                    </span>
                 </button>
             </div>
         </div>
@@ -966,6 +1064,8 @@
 
         function updateMusicButtonUI(playing) {
             const btn = document.getElementById('music-toggle-btn');
+            const disc = document.getElementById('vinyl-disc');
+            const eqBars = document.getElementById('eq-bars');
             const icon = document.getElementById('music-icon');
             const label = document.getElementById('music-label');
             if (!btn || !icon || !label) return;
@@ -973,17 +1073,19 @@
             btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
 
             if (playing) {
-                icon.className = "fa-solid fa-music text-[#E56B92] animate-bounce";
-                label.textContent = "กำลังเล่น ♪";
+                if (disc) disc.className = "vinyl-disc music-note-spin";
+                if (eqBars) eqBars.className = "eq-bars eq-bars-active";
+                icon.className = "fa-solid fa-music text-[9px] text-[#E56B92]";
+                label.textContent = "ON";
+                label.className = "font-thai-cute font-bold text-[11px] text-[#E56B92] tracking-wide leading-none pr-0.5";
                 btn.title = "กดเพื่อปิดเสียงเพลง";
-                btn.classList.add("from-[#FFF5F8]", "to-[#FFE4EC]", "border-[#F48FB1]");
-                btn.classList.remove("from-white", "to-[#FFF2F6]", "border-[#FFB6C1]");
             } else {
-                icon.className = "fa-solid fa-volume-xmark text-[#F48FB1]";
-                label.textContent = "เปิดเพลง ♪";
+                if (disc) disc.className = "vinyl-disc vinyl-disc-paused";
+                if (eqBars) eqBars.className = "eq-bars eq-bars-paused";
+                icon.className = "fa-solid fa-volume-xmark text-[9px] text-[#B87A8C]";
+                label.textContent = "OFF";
+                label.className = "font-thai-cute font-bold text-[11px] text-[#B87A8C] tracking-wide leading-none pr-0.5";
                 btn.title = "กดเพื่อเปิดเสียงเพลง";
-                btn.classList.remove("from-[#FFF5F8]", "to-[#FFE4EC]", "border-[#F48FB1]");
-                btn.classList.add("from-white", "to-[#FFF2F6]", "border-[#FFB6C1]");
             }
         }
 
