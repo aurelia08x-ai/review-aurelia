@@ -529,6 +529,7 @@
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <img id="channel-card-avatar"
                      src="https://placehold.co/120x120/FFB6C1/FFFFFF?text=AS"
+                     onerror="this.onerror=null;this.src='https://placehold.co/120x120/FFB6C1/FFFFFF?text=AS';"
                      alt="Channel Avatar"
                      class="w-11 h-11 sm:w-13 sm:h-13 md:w-14 md:h-14 rounded-full object-cover border-2 border-[#FFB6C1] shrink-0 shadow-xs">
                 <div class="min-w-0 text-left">
@@ -732,13 +733,14 @@
                 <div class="flex items-center gap-3 bg-[#FFF8FA] p-3 rounded-2xl border border-[#FFE4EC]">
                     <img id="contact-modal-avatar"
                          src="https://placehold.co/120x120/FFB6C1/FFFFFF?text=AS"
-                         alt="Store Avatar"
+                         onerror="this.onerror=null;this.src='https://placehold.co/120x120/FFB6C1/FFFFFF?text=AS';"
+                         alt="Channel Avatar"
                          class="w-12 h-12 rounded-full object-cover border-2 border-[#FFB6C1] shrink-0">
                     <div class="min-w-0">
-                        <p id="contact-modal-store-name" class="font-thai-cute font-bold text-sm text-[#8E4A5E] truncate">Aurelia Store</p>
-                        <p id="contact-modal-username" class="text-xs text-[#D86C8C] font-medium truncate">@aurelia_store</p>
+                        <p id="contact-modal-store-name" class="font-thai-cute font-bold text-sm text-[#8E4A5E] truncate">˚₊· Aurelia Store ♡ ·₊˚</p>
+                        <p id="contact-modal-username" class="text-xs text-[#D86C8C] font-medium truncate">#AureliaOfficialChannel</p>
                         <p id="contact-modal-tagline" class="text-[11px] text-[#A65E72] line-clamp-2 mt-0.5">
-                            แหล่งรวมของน่ารักและรีวิวจากลูกค้าจริง คัดสรรความคิวท์ส่งตรงถึงมือคุณ ✿
+                            Every review tells a story. Thank you for being part of our little pink world.
                         </p>
                     </div>
                 </div>
@@ -796,14 +798,14 @@
                             <input type="file" accept="image/*" onchange="updateStoreImage(event, 'sticker')" class="w-full text-xs text-[#A65E72] file:mr-2 file:py-2 file:px-3 file:rounded-full file:border-0 file:text-xs file:bg-[#FFE4EC] file:text-[#D86C8C] hover:file:bg-[#FFD6E0]">
                         </div>
                     </div>
-                    <!-- ตั้งค่าปุ่มแชนเนล -->
+                    <!-- ตั้งค่าปุ่มแชนเนลและกล่องข้อมูลในป๊อปอัพ Contact (เชื่อมจุดแก้เดียวกัน) -->
                     <div class="bg-[#FFF8FA] p-3.5 rounded-2xl border border-[#FFD6E0] space-y-3">
                         <p class="font-thai-cute font-bold text-xs text-[#D86C8C] flex items-center gap-1.5">
-                            <i class="fa-solid fa-sparkles"></i> ตั้งค่าปุ่มแชนเนล (การ์ดเปิดป๊อปอัพ Contact)
+                            <i class="fa-solid fa-sparkles"></i> ตั้งค่าปุ่มแชนเนล & กล่องข้อมูล Contact (จุดแก้เดียวกัน)
                         </p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
-                                <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">ชื่อปุ่มแชนเนล</label>
+                                <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">ชื่อหัวข้อ (ปุ่มแชนเนล & กล่อง Contact)</label>
                                 <input type="text" id="admin-channel-title" value="˚₊· Aurelia Store ♡ ·₊˚"
                                     class="w-full px-3 py-2 rounded-xl border border-[#FFD6E0] bg-white text-xs focus:outline-none focus:border-[#F48FB1]">
                             </div>
@@ -814,13 +816,13 @@
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">รายละเอียดของปุ่มแชนเนล</label>
+                            <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">รายละเอียด (ปุ่มแชนเนล & กล่อง Contact)</label>
                             <input type="text" id="admin-channel-sub" value="Every review tells a story. Thank you for being part of our little pink world."
                                 class="w-full px-3 py-2 rounded-xl border border-[#FFD6E0] bg-white text-xs focus:outline-none focus:border-[#F48FB1]">
                         </div>
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-0.5">
                             <div class="flex-1">
-                                <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">เปลี่ยนรูปปุ่มแชนเนล</label>
+                                <label class="block text-xs font-thai-cute font-semibold text-[#8E4A5E] mb-1">เปลี่ยนรูป (ปุ่มแชนเนล & กล่อง Contact)</label>
                                 <input type="file" accept="image/*" onchange="updateStoreImage(event, 'channelAvatar')" class="w-full text-xs text-[#A65E72] file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:bg-[#FFE4EC] file:text-[#D86C8C] hover:file:bg-[#FFD6E0]">
                             </div>
                             <button type="button" onclick="resetChannelAvatarToLogo()" class="self-start sm:self-end px-3 py-1.5 rounded-full bg-white border border-[#FFD6E0] text-[11px] font-thai-cute text-[#A65E72] hover:bg-[#FFEBF0] transition-colors shrink-0">
@@ -925,7 +927,7 @@
             channelTitle: "˚₊· Aurelia Store ♡ ·₊˚",
             channelHandle: "#AureliaOfficialChannel",
             channelSubtitle: "Every review tells a story. Thank you for being part of our little pink world.",
-            channelAvatarUrl: null,
+            channelAvatarUrl: "https://placehold.co/120x120/FFB6C1/FFFFFF?text=AS",
             logoUrl: "https://i.pinimg.com/736x/a3/16/bf/a316bf8c9d4e5f6a7b8c9d0e1f2a3b4c.jpg",
             bannerUrl: "https://i.pinimg.com/736x/a2/bd/7b/a2bd7b8c9d4e5f6a7b8c9d0e1f2a3b4c.jpg",
             adminIconUrl: null,
@@ -1138,22 +1140,30 @@
             document.getElementById('store-logo-img').src = state.logoUrl;
             document.getElementById('chat-avatar-1').src = state.logoUrl;
             document.getElementById('store-banner-img').src = state.bannerUrl;
+
+            // เชื่อมรูปและข้อความของปุ่มแชนเนล (รูปที่ 2) และกล่องโปรไฟล์ในป๊อปอัพ Contact (รูปที่ 1) ให้ใช้ข้อมูลเดียวกัน
+            const sharedAvatar = state.channelAvatarUrl || state.logoUrl || "https://placehold.co/120x120/FFB6C1/FFFFFF?text=AS";
+            const sharedTitle = state.channelTitle || `˚₊· ${state.storeName} ♡ ·₊˚`;
+            const sharedHandle = state.channelHandle || state.storeUsername;
+            const sharedSub = state.channelSubtitle || state.storeTagline || '';
+
             const channelAvatar = document.getElementById('channel-card-avatar');
             const channelTitle = document.getElementById('channel-card-title');
             const channelHandle = document.getElementById('channel-card-handle');
             const channelSub = document.getElementById('channel-card-sub');
-            if (channelAvatar) channelAvatar.src = state.channelAvatarUrl || state.logoUrl;
-            if (channelTitle) channelTitle.textContent = state.channelTitle || `˚₊· ${state.storeName} ♡ ·₊˚`;
-            if (channelHandle) channelHandle.textContent = state.channelHandle || state.storeUsername;
-            if (channelSub) channelSub.textContent = state.channelSubtitle || '';
+            if (channelAvatar) channelAvatar.src = sharedAvatar;
+            if (channelTitle) channelTitle.textContent = sharedTitle;
+            if (channelHandle) channelHandle.textContent = sharedHandle;
+            if (channelSub) channelSub.textContent = sharedSub;
+
             const contactModalAvatar = document.getElementById('contact-modal-avatar');
             const contactModalName = document.getElementById('contact-modal-store-name');
             const contactModalUsername = document.getElementById('contact-modal-username');
             const contactModalTagline = document.getElementById('contact-modal-tagline');
-            if (contactModalAvatar) contactModalAvatar.src = state.logoUrl;
-            if (contactModalName) contactModalName.textContent = state.storeName;
-            if (contactModalUsername) contactModalUsername.textContent = state.storeUsername;
-            if (contactModalTagline) contactModalTagline.textContent = state.storeTagline;
+            if (contactModalAvatar) contactModalAvatar.src = sharedAvatar;
+            if (contactModalName) contactModalName.textContent = sharedTitle;
+            if (contactModalUsername) contactModalUsername.textContent = sharedHandle;
+            if (contactModalTagline) contactModalTagline.textContent = sharedSub;
 
             const adminIconImg = document.getElementById('admin-icon-img');
             const adminIconFallback = document.getElementById('admin-icon-fallback');
